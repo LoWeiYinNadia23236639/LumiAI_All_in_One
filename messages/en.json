@@ -798,10 +798,10 @@
       "accessory": "Accessories"
     },
     "conditionValue": {
-      "Like New": "Like New",
-      "Excellent": "Excellent",
-      "Good": "Good",
-      "Fair": "Fair"
+      "likeNew": "Like New",
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair"
     },
     "status": {
       "available": "Available",

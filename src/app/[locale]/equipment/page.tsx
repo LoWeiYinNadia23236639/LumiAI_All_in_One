@@ -22,6 +22,8 @@ import { ErrorState } from "@/components/ui/error-state";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { useTranslations } from "next-intl";
 
+const normalizeConditionKey = (v: string) => v.charAt(0).toLowerCase() + v.slice(1).replace(/ (\w)/g, (_, c) => c.toUpperCase());
+
 const CATEGORY_IDS = ["all", "camera", "lighting", "audio", "drone", "accessory"] as const;
 
 const CATEGORY_ICONS: Record<string, typeof Camera> = {
@@ -134,7 +136,7 @@ function EquipmentPage() {
           <div className="bg-outline-word top-[-0.22em]">GEAR</div>
           <div className="oval-label mb-4">{t("kicker")}</div>
           <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4">
-            {t("bookLikeHotel")} <span className="text-ink">Hotel</span>
+            {t("bookLikeHotel")}
           </h1>
           <p className="font-quote text-xl md:text-2xl text-ink-soft max-w-2xl mx-auto">
             {t("searchSubtitle")}
@@ -268,7 +270,7 @@ function EquipmentPage() {
                       <div className="flex items-center gap-2 mt-3 mb-4">
                         {item.condition && (
                           <span className={`px-2 py-1 rounded text-xs font-medium ${conditionBadgeClass(item.condition)}`}>
-                            <span className="text-accent">✦</span> {t(`conditionValue.${item.condition}`)}
+                            <span className="text-accent">✦</span> {t(`conditionValue.${normalizeConditionKey(item.condition)}`)}
                           </span>
                         )}
                         <span className="text-xs text-neutral-500">•</span>

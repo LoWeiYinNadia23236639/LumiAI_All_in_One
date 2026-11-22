@@ -33,6 +33,8 @@ import { formatRelativeTime } from "@/lib/relative-time";
 import { callRent, RentAuthError } from "@/lib/rentals/client";
 import { useTranslations, useLocale } from "next-intl";
 
+const normalizeConditionKey = (v: string) => v.charAt(0).toLowerCase() + v.slice(1).replace(/ (\w)/g, (_, c) => c.toUpperCase());
+
 const CATEGORY_ICONS: Record<string, typeof Camera> = {
   camera: Camera,
   lighting: Lightbulb,
@@ -316,7 +318,7 @@ function GearDetailPage() {
                   <span
                     className={`px-2 py-0.5 rounded text-xs font-medium ${conditionBadgeClass(gear.condition)}`}
                   >
-                    {t(`conditionValue.${gear.condition}`)}
+                    {t(`conditionValue.${normalizeConditionKey(gear.condition)}`)}
                   </span>
                 )}
               </p>
@@ -345,7 +347,7 @@ function GearDetailPage() {
             <div className="pt-3 border-t">
               <p className="text-xs uppercase tracking-widest text-ink-soft mb-1">{t("newGear.fieldCondition")}</p>
               <p className="font-quote text-xl text-neutral-900">
-                {gear.condition ? t(`conditionValue.${gear.condition}`) : "—"}
+                {gear.condition ? t(`conditionValue.${normalizeConditionKey(gear.condition)}`) : "—"}
               </p>
             </div>
             <div className="pt-3 border-t">

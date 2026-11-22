@@ -798,10 +798,10 @@
       "accessory": "配件"
     },
     "conditionValue": {
-      "Like New": "接近全新",
-      "Excellent": "極佳",
-      "Good": "良好",
-      "Fair": "一般"
+      "likeNew": "接近全新",
+      "excellent": "極佳",
+      "good": "良好",
+      "fair": "一般"
     },
     "status": {
       "available": "可租借",
