@@ -17,6 +17,7 @@ import {
   FileText,
   MessageSquare,
   Pencil,
+  BadgeDollarSign,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,9 @@ import { useToast } from "@/components/ui/toast";
 import { callApi } from "@/lib/api/client";
 import { useTranslations, useLocale } from "next-intl";
 import { formatRelativeTime } from "@/lib/relative-time";
-import type { CreatorProfile } from "@/types/marketplace";
+import type { CreatorProfile, RateBenchmark, RateBenchmarkOverall } from "@/types/marketplace";
+import { matchBenchmark, isLowPrice, type BenchmarkMatch } from "@/lib/rate-card";
+import { money } from "@/components/advisor/shared";
 
 const PLATFORM_ICONS: Record<string, LucideIcon> = {
   Instagram,
@@ -74,6 +77,7 @@ interface ProfileReview {
 
 function CreatorDetailPage() {
   const t = useTranslations("marketplace");
+  const tOptions = useTranslations("advisorNext.quote.options");
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const params = useParams();
@@ -88,11 +92,12 @@ function CreatorDetailPage() {
   const [loadError, setLoadError] = useState(false);
 
   const [offerOpen, setOfferOpen] = useState(false);
-  const [offerCampaigns, setOfferCampaigns] = useState<{ id: string; title: string }[]>([]);
+  const [offerCampaigns, setOfferCampaigns] = useState<{ id: string; title: string; deliverables: string | null; usage_rights_months: number; review_rounds: number; deadline: string | null }[]>([]);
   const [offerCampaignId, setOfferCampaignId] = useState("");
   const [offerPrice, setOfferPrice] = useState("");
   const [offerMessage, setOfferMessage] = useState("");
   const [offerSending, setOfferSending] = useState(false);
+  const [benchmark, setBenchmark] = useState<BenchmarkMatch | null>(null);
 
   const isBrandViewer = !!user && (user.role === "company" || user.role === "admin");
   const canOffer = isBrandViewer && !!profile && profile.id !== user?.id;
@@ -103,13 +108,38 @@ function CreatorDetailPage() {
     const supabase = getSupabaseClient();
     const { data } = await supabase
       .from("campaigns")
-      .select("id, title")
+      .select("id, title, deliverables, usage_rights_months, review_rounds, deadline")
       .eq("brand_id", user?.id ?? "")
       .eq("status", "active")
       .order("created_at", { ascending: false });
-    const rows = (data ?? []) as { id: string; title: string }[];
+    const rows = (data ?? []) as typeof offerCampaigns;
     setOfferCampaigns(rows);
     setOfferCampaignId((prev) => prev || rows[0]?.id || "");
+    if (!benchmark && profile) {
+      const [{ data: bRows }, { data: overallRow }] = await Promise.all([
+        supabase.from("rate_benchmarks").select("*"),
+        supabase.from("rate_benchmark_overall").select("*").maybeSingle(),
+      ]);
+      setBenchmark(matchBenchmark((bRows ?? []) as RateBenchmark[], (overallRow ?? null) as RateBenchmarkOverall | null, profile.niche ?? ""));
+    }
+  };
+
+  const insertScope = () => {
+    const c = offerCampaigns.find((x) => x.id === offerCampaignId);
+    const lines: string[] = [t("scopeHeader")];
+    if (c?.deliverables) lines.push(`${t("scopeDeliverables")}: ${c.deliverables}`);
+    const card = profile?.rate_card;
+    if (card && card.items.length > 0) {
+      lines.push(t("scopeRateCard", { currency: card.currency }));
+      card.items.forEach((x) => lines.push(`- ${tOptions(x.deliverable)}: ${money(x.price, card.currency)}`));
+    }
+    if (c) {
+      lines.push(t("scopeUsage", { months: c.usage_rights_months }));
+      lines.push(t("scopeRevisions", { count: c.review_rounds }));
+      if (c.deadline) lines.push(t("scopeDeadline", { date: c.deadline }));
+    }
+    lines.push(t("scopePayment"));
+    setOfferMessage((prev) => ((prev.trim() ? prev.trim() + "\n\n" : "") + lines.join("\n")).slice(0, 1500));
   };
 
   const sendOffer = async (e: React.FormEvent) => {
@@ -345,6 +375,32 @@ function CreatorDetailPage() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
+            {/* Fair pricing: public rate card */}
+            {profile.rate_card_visibility === "public" && profile.rate_card && profile.rate_card.items.length > 0 && (
+              <div>
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BadgeDollarSign className="w-5 h-5 text-primary" />
+                  {t("rateCardTitle")}
+                </h3>
+                <div className="bg-paper rounded-lg border border-line p-6">
+                  <div className="space-y-2">
+                    {profile.rate_card.items.map((item) => (
+                      <div key={item.deliverable} className="flex justify-between gap-4 border-b border-line py-2 text-sm last:border-0">
+                        <span>{tOptions(item.deliverable)}</span>
+                        <span className="font-bold text-primary shrink-0">{t("rateCardFrom")} {money(item.price, profile.rate_card!.currency)}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {profile.rate_card.note && (
+                    <p className="text-sm text-neutral-600 mt-4 whitespace-pre-line">{profile.rate_card.note}</p>
+                  )}
+                  <p className="text-xs text-neutral-400 mt-3">
+                    {t("rateCardUpdated", { date: new Date(profile.rate_card.updated_at).toLocaleDateString(locale) })}
+                  </p>
+                </div>
+              </div>
+            )}
+
             {/* Portfolio */}
             <div>
               <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
@@ -528,14 +584,29 @@ function CreatorDetailPage() {
                   placeholder={t("offerPricePlaceholder")}
                   className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-primary"
                 />
+                {benchmark && (benchmark.kind === "none" ? (
+                  <p className="text-xs text-neutral-500 mt-1.5">{t("offerBenchmarkFallback")}</p>
+                ) : (
+                  <p className="text-xs text-primary mt-1.5">
+                    {t("offerBenchmark", { median: money(benchmark.median, "HKD"), min: money(benchmark.min, "HKD"), max: money(benchmark.max, "HKD"), count: benchmark.sampleSize })}
+                  </p>
+                ))}
+                {benchmark && offerPrice.trim() !== "" && isLowPrice(Number(offerPrice), benchmark) && (
+                  <p className="text-xs text-amber-600 mt-1">{t("offerLowPrice")}</p>
+                )}
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1.5">
-                  {t("offerMessageLabel")}
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-sm font-medium">
+                    {t("offerMessageLabel")}
+                  </label>
+                  <button type="button" onClick={insertScope} className="text-xs font-medium text-primary hover:underline">
+                    {t("insertScope")}
+                  </button>
+                </div>
                 <textarea
                   rows={4}
-                  maxLength={500}
+                  maxLength={1500}
                   value={offerMessage}
                   onChange={(e) => setOfferMessage(e.target.value)}
                   placeholder={t("offerMessagePlaceholder")}

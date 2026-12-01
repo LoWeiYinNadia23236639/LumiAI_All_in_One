@@ -36,6 +36,8 @@ import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/contexts/auth-context";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { formatDate } from "@/lib/format";
+import { money } from "@/components/advisor/shared";
+import type { RateCard } from "@/types/marketplace";
 import { formatRelativeTime, daysUntil } from "@/lib/relative-time";
 import { callApply, ApplyAuthError, DuplicateApplicationError } from "@/lib/applications/client";
 import { useTranslations, useLocale } from "next-intl";
@@ -132,6 +134,7 @@ function statusBadgeClass(status: string) {
 
 function CampaignDetailPage() {
   const t = useTranslations("marketplace.campaignDetail");
+  const tOptions = useTranslations("advisorNext.quote.options");
   const tc = useTranslations("common");
   const locale = useLocale();
   const params = useParams();
@@ -148,6 +151,7 @@ function CampaignDetailPage() {
   const [loadError, setLoadError] = useState(false);
 
   const [pitch, setPitch] = useState("");
+  const [myRateCard, setMyRateCard] = useState<RateCard | null>(null);
   const [shippingAddress, setShippingAddress] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -186,6 +190,28 @@ function CampaignDetailPage() {
 
   const isOwnerOrAdmin =
     !!user && (user.role === "admin" || user.id === campaign?.brand_id);
+
+  useEffect(() => {
+    if (!user || user.role !== "influencer") return;
+    getSupabaseClient()
+      .from("profiles")
+      .select("rate_card")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        const card = (data as { rate_card: RateCard | null } | null)?.rate_card;
+        if (card && card.items?.length > 0) setMyRateCard(card);
+      });
+  }, [user]);
+
+  const insertRateCardScope = () => {
+    if (!myRateCard || !campaign) return;
+    const lines: string[] = [t("applyCardHeader")];
+    myRateCard.items.forEach((x) => lines.push(`- ${tOptions(x.deliverable)}: ${money(x.price, myRateCard.currency)}`));
+    lines.push(t("scopeUsage", { months: campaign.usage_rights_months }));
+    lines.push(t("scopeRevisions", { count: campaign.review_rounds }));
+    setPitch((prev) => ((prev.trim() ? prev.trim() + "\n\n" : "") + lines.join("\n")).slice(0, 500));
+  };
 
   const pitchLength = pitch.trim().length;
   const pitchInvalid = pitchLength > 0 && pitchLength < 20;
@@ -1010,9 +1036,16 @@ function CampaignDetailPage() {
             ) : (
               <form onSubmit={handleApply}>
                 <h3 className="font-bold text-lg mb-3">{t("applyTitle")}</h3>
-                <label className="block text-sm font-medium mb-1.5">
-                  {t("pitchLabel")}
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-sm font-medium">
+                    {t("pitchLabel")}
+                  </label>
+                  {myRateCard && (
+                    <button type="button" onClick={insertRateCardScope} className="text-xs font-medium text-primary hover:underline">
+                      {t("applyInsertCard")}
+                    </button>
+                  )}
+                </div>
                 <textarea
                   required
                   rows={5}

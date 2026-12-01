@@ -85,4 +85,43 @@ export interface CreatorProfile {
   rate_max: number | null;
   platforms: PlatformLink[];
   portfolio_urls: string[];
+  rate_card: RateCard | null;
+  rate_card_visibility: "public" | "hidden";
+}
+
+// ===== Fair pricing: rate cards & market benchmarks =====
+
+export const DELIVERABLE_IDS = [
+  "feed-post",
+  "short-video",
+  "story-set",
+  "long-video",
+] as const;
+export type DeliverableId = (typeof DELIVERABLE_IDS)[number];
+
+export interface RateCardItem {
+  deliverable: DeliverableId;
+  price: number;
+}
+
+export interface RateCard {
+  currency: string;
+  items: RateCardItem[];
+  note: string;
+  updated_at: string;
+}
+
+export interface RateBenchmark {
+  niche: string;
+  sample_size: number;
+  median_price: number;
+  min_price: number;
+  max_price: number;
+}
+
+export interface RateBenchmarkOverall {
+  sample_size: number;
+  median_price: number | null;
+  min_price: number | null;
+  max_price: number | null;
 }

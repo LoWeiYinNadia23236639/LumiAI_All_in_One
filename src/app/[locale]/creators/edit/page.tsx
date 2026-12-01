@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/contexts/auth-context";
 import { getSupabaseClient } from "@/lib/supabase/client";
-import type { CreatorProfile, PlatformLink } from "@/types/marketplace";
+import type { CreatorProfile, PlatformLink, RateCard, DeliverableId } from "@/types/marketplace";
+import { DELIVERABLE_IDS } from "@/types/marketplace";
 
 const PLATFORM_OPTIONS = ["Instagram", "YouTube", "TikTok", "小紅書", "Other"];
 
@@ -26,6 +27,7 @@ interface PlatformDraft {
 
 function CreatorEditForm() {
   const t = useTranslations("marketplace.creatorEdit");
+  const tOptions = useTranslations("advisorNext.quote.options");
   const locale = useLocale();
   const router = useRouter();
   const { user } = useAuth();
@@ -40,6 +42,10 @@ function CreatorEditForm() {
   const [rateMax, setRateMax] = useState("");
   const [platforms, setPlatforms] = useState<PlatformDraft[]>([]);
   const [portfolioUrls, setPortfolioUrls] = useState<string[]>([]);
+  const [cardPrices, setCardPrices] = useState<Record<string, string>>({});
+  const [cardCurrency, setCardCurrency] = useState("HKD");
+  const [cardNote, setCardNote] = useState("");
+  const [cardVisibility, setCardVisibility] = useState<"public" | "hidden">("public");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -71,6 +77,13 @@ function CreatorEditForm() {
           }))
         );
         setPortfolioUrls(profile.portfolio_urls ?? []);
+        const card = profile.rate_card;
+        if (card) {
+          setCardCurrency(card.currency || "HKD");
+          setCardNote(card.note ?? "");
+          setCardPrices(Object.fromEntries(card.items.map((x) => [x.deliverable, String(x.price)])));
+        }
+        setCardVisibility(profile.rate_card_visibility === "hidden" ? "hidden" : "public");
         setIsLoading(false);
       });
   }, [user]);
@@ -105,6 +118,10 @@ function CreatorEditForm() {
         followers: p.followers.trim() !== "" ? Number(p.followers) || 0 : 0,
       }));
     const portfolioPayload = portfolioUrls.map((u) => u.trim()).filter(Boolean);
+    const cardItems = DELIVERABLE_IDS.filter((id) => Number(cardPrices[id]) > 0).map((id) => ({ deliverable: id as DeliverableId, price: Number(cardPrices[id]) }));
+    const rateCardPayload: RateCard | null = cardItems.length > 0
+      ? { currency: cardCurrency, items: cardItems, note: cardNote.trim(), updated_at: new Date().toISOString() }
+      : null;
 
     const supabase = getSupabaseClient();
     const { error: updateError } = await supabase
@@ -117,6 +134,8 @@ function CreatorEditForm() {
         rate_max: rateMax.trim() !== "" ? Number(rateMax) : null,
         platforms: platformsPayload,
         portfolio_urls: portfolioPayload,
+        rate_card: rateCardPayload,
+        rate_card_visibility: cardVisibility,
       })
       .eq("id", user.id);
 
@@ -258,6 +277,52 @@ function CreatorEditForm() {
                 {t("rateRangeInvalid")}
               </p>
             )}
+
+            {/* Fair pricing: persistent rate card */}
+            <div className="rounded-xl border border-primary/30 bg-primary-soft p-5 space-y-4">
+              <div>
+                <h3 className="font-bold text-primary">{t("rateCardTitle")}</h3>
+                <p className="text-sm text-neutral-600 mt-1">{t("rateCardDesc")}</p>
+              </div>
+              <div className="space-y-3">
+                {DELIVERABLE_IDS.map((id) => (
+                  <div key={id} className="flex items-center justify-between gap-4">
+                    <span className="text-sm font-medium">{tOptions(id)}</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={cardPrices[id] ?? ""}
+                      onChange={(e) => setCardPrices((prev) => ({ ...prev, [id]: e.target.value }))}
+                      placeholder={t("rateCardPricePlaceholder")}
+                      className="w-32 px-3 py-2 rounded-lg border border-line bg-paper text-sm font-bold text-primary focus:outline-none focus:ring-2 focus:ring-primary"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium mb-1.5">{t("fieldCardCurrency")}</label>
+                  <select value={cardCurrency} onChange={(e) => setCardCurrency(e.target.value)} className={inputClass}>
+                    {["HKD", "USD", "TWD", "CNY"].map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1.5">{t("fieldCardVisibility")}</label>
+                  <select value={cardVisibility} onChange={(e) => setCardVisibility(e.target.value as "public" | "hidden")} className={inputClass}>
+                    <option value="public">{t("visibilityPublic")}</option>
+                    <option value="hidden">{t("visibilityHidden")}</option>
+                  </select>
+                </div>
+              </div>
+              <textarea
+                rows={2}
+                value={cardNote}
+                onChange={(e) => setCardNote(e.target.value)}
+                placeholder={t("placeholderCardNote")}
+                className={inputClass}
+              />
+            </div>
 
             <div>
               <label className="block text-sm font-medium mb-1.5">
