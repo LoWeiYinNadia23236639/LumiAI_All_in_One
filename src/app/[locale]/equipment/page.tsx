@@ -20,6 +20,7 @@ import { MarqueeBanner } from "@/components/marquee-banner";
 import { EquipmentCardSkeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import { GEAR_IMAGES } from "@/lib/gear-images";
 import { useTranslations } from "next-intl";
 
 const normalizeConditionKey = (v: string) => v.charAt(0).toLowerCase() + v.slice(1).replace(/ (\w)/g, (_, c) => c.toUpperCase());
@@ -55,6 +56,8 @@ function isNewListing(createdAt: string | null | undefined): boolean {
   if (Number.isNaN(created)) return false;
   return Date.now() - created < 7 * 24 * 60 * 60 * 1000;
 }
+
+// 器材圖片對照已搬去 src/lib/gear-images.ts（列表頁同詳情頁共用）。
 
 function conditionBadgeClass(condition: string | null) {
   switch (condition) {
@@ -238,10 +241,19 @@ function EquipmentPage() {
                     className="block bg-paper rounded-lg overflow-hidden border hover:border-primary/40 transition-all group"
                   >
                     {/* Image Area */}
-                    <div className="h-48 bg-primary-soft/50 flex items-center justify-center relative">
-                      <div className="w-20 h-20 rounded-lg bg-paper/80 backdrop-blur flex items-center justify-center">
-                        <Icon className="w-10 h-10 text-primary" />
-                      </div>
+                    <div className="h-48 bg-primary-soft/50 flex items-center justify-center relative overflow-hidden">
+                      {GEAR_IMAGES[item.id] ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={GEAR_IMAGES[item.id]}
+                          alt={item.title}
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-20 h-20 rounded-lg bg-paper/80 backdrop-blur flex items-center justify-center">
+                          <Icon className="w-10 h-10 text-primary" />
+                        </div>
+                      )}
                       <span className="absolute top-4 left-4 font-quote text-sm text-ink-soft">
                         {t("listing.noPrefix")}{String(index + 1).padStart(2, "0")}
                       </span>

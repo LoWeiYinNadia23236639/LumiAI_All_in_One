@@ -28,6 +28,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/contexts/auth-context";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import { GEAR_IMAGES } from "@/lib/gear-images";
 import { formatDate } from "@/lib/format";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { callRent, RentAuthError } from "@/lib/rentals/client";
@@ -298,6 +299,16 @@ function GearDetailPage() {
           animate={{ opacity: 1, y: 0 }}
           className="bg-paper rounded-lg p-6 md:p-8 border mb-6"
         >
+          {GEAR_IMAGES[gear.id] && (
+            <div className="rounded-lg overflow-hidden border mb-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={GEAR_IMAGES[gear.id]}
+                alt={gear.title}
+                className="w-full h-64 md:h-80 object-cover"
+              />
+            </div>
+          )}
           <div className="flex items-start gap-3 mb-4">
             <div className="w-20 h-20 rounded-lg bg-primary-soft flex items-center justify-center shrink-0">
               <Icon className="w-10 h-10 text-primary" />
