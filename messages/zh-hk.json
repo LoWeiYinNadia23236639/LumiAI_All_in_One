@@ -107,13 +107,13 @@
     }
   },
   "home": {
-    "badge": "一站式創作者作業系統",
+    "badge": "線上一站式 Creator Agency",
     "new": "全新",
     "headlineCreate": "創作。",
     "headlineConnect": "連結。",
     "headlineEarn": "變現。",
-    "subheadline": "AI 驅動工具與品牌合作 — 盡在這個為渴望進階的創作者打造的活力平台。",
-    "aiPowered": "AI 驅動",
+    "subheadline": "AI 創作、器材租借、合約報價、品牌合作——你嘅線上一站式 creator agency。",
+    "aiPowered": "AI 創作工具",
     "brandDeals": "品牌合作",
     "rentGear": "租用器材",
     "tryAiTools": "試用 AI 工具",
@@ -158,6 +158,42 @@
     "waitlistSuccess": "已成功加入等候名單！有名額時我們會以電郵通知你。",
     "waitlistDuplicate": "這個電郵已在等候名單中。",
     "waitlistError": "發生錯誤，請再試一次。",
+    "fairPricing": "市場數據定價",
+    "imageComing": "平台截圖預留位",
+    "guideCta": "睇完整 Platform Guide",
+    "platform": {
+      "title": "由創作、合作到收入，一個平台完成",
+      "subtitle": "為香港 nano 創作者同中小企而設嘅共同工作空間，由第一個構思到最後交付都喺度處理。",
+      "explore": "了解呢項功能",
+      "aiHubTitle": "用 AI 完成創作準備",
+      "aiHubDesc": "將初步構思變成實際可行嘅內容計劃，工具圍繞香港創作者真正嘅表達方式而設。",
+      "aiHubBullets": [
+        "生成分鏡、場景圖、animatic 同 PDF 拍攝簡報",
+        "撰寫貼近個人語氣嘅文案，包括廣東話",
+        "用 Deal Assistant 處理報價、合作訊息、時間規劃同合約"
+      ],
+      "marketplaceTitle": "搵到啱你嘅合作",
+      "marketplaceDesc": "創作者可以發掘相關 campaign，品牌亦可以搵 nano 創作者，並喺同一個平台管理整個合作流程。",
+      "marketplaceBullets": [
+        "支援付費、產品交換、聯盟佣金同品牌大使四種模式",
+        "直接發出合作邀約，再用私人訊息傾清楚細節",
+        "將合約、作品提交同評價連結到對應 campaign"
+      ],
+      "pricingTitle": "令價錢清晰合理",
+      "pricingDesc": "用清楚嘅工作範圍同市場參考取代估價，令雙方都可以更有依據咁討論報酬。",
+      "pricingBullets": [
+        "喺創作者檔案保存同展示個人收費表",
+        "以真實完成合作嘅數據作為報價參考",
+        "標示明顯偏低嘅邀約，並將書面工作範圍帶入洽談"
+      ],
+      "gearTitle": "向社群租借器材",
+      "gearDesc": "善用閒置器材，亦可以喺需要時租用合適工具，唔使一次過買齊所有設備。",
+      "gearBullets": [
+        "上架自己嘅器材，設定價錢同可租用狀態",
+        "選擇租借日期，由物主接受或拒絕申請",
+        "記錄每筆租借，並喺歸還時記下器材狀況"
+      ]
+    },
     "supercharge": {
       "titleBefore": "以三種方式",
       "titleHighlight": "加速",
@@ -189,6 +225,7 @@
       "helpCenter": "幫助中心",
       "creatorLogin": "創作者登入",
       "brandLogin": "品牌登入",
+      "platformGuide": "平台指南",
       "documentation": "使用說明",
       "tutorials": "教學",
       "contactSupport": "聯絡支援"
@@ -198,7 +235,125 @@
       "品牌合作",
       "器材租借",
       "創作者優先"
-    ]
+    ],
+    "contractsEscrow": "合約＋託管付款",
+    "ratings": "接單信譽評分",
+    "whoKicker": "適合邊個用",
+    "whoTitle": "一個平台，照顧合作雙方",
+    "whoSubtitle": "做內容嘅人、需要內容嘅品牌，都喺同一個平台——agency 嘅服務，唔使 agency 嘅費用。",
+    "forCreatorsTag": "Nano Creator 專用",
+    "forCreatorsTitle": "你嘅 AI agency 團隊，隨時候命",
+    "forCreatorsItems": [
+      "AI 起稿分鏡同文案，慳返幾個鐘",
+      "市場數據撐腰，企硬收費",
+      "書面合約＋託管付款，做完先放數",
+      "就近租器材，拍攝成本大減",
+      "評分累積信譽，越接越多單"
+    ],
+    "forCreatorsCta": "以創作者身分開始",
+    "forBrandsTag": "中小企／品牌專用",
+    "forBrandsTitle": "有 agency 嘅效果，唔使俾 agency 嘅價錢",
+    "forBrandsItems": [
+      "唔使 agency 費，直接搵本地 creator",
+      "明碼實價，budget 一目了然",
+      "書面 scope＋平台簽約，防中伏",
+      "一個平台管晒成個 campaign"
+    ],
+    "forBrandsCta": "搵 Creator 合作",
+    "workflowCaption": "由報價到交貨，每一步都有紀錄。"
+  },
+  "guide": {
+    "kicker": "Platform Guide",
+    "title": "一個平台，完成整個創作者工作流程",
+    "subtitle": "由準備內容、搵合作夥伴、議定合理價錢，到完成交付，呢份指南會介紹點樣喺 LumiAI 一次過處理。",
+    "ctaTools": "探索 AI 工具",
+    "ctaSignup": "建立帳戶",
+    "introTitle": "專為香港 nano 創作者同中小企而設",
+    "introBody": "LumiAI 將四個互相關連嘅工作流程放喺同一個地方。創作者同品牌唔使再喺對話、文件同試算表之間來回切換，可以由準備內容、確認合作，到保留雙方都睇到嘅進度記錄，都喺平台完成。",
+    "pillarAI": "AI 輔助內容準備",
+    "pillarMarketplace": "雙向品牌合作",
+    "pillarPricing": "透明、有依據嘅定價",
+    "pillarGear": "創作者之間租借器材",
+    "creatorsTitle": "創作者可以做咩",
+    "creatorsItems": [
+      "將構思變成分鏡、拍攝簡報，同埋貼近自己語氣嘅文案。",
+      "建立公開創作者檔案，展示內容定位、觀眾、作品同個人收費表。",
+      "申請合適嘅 campaign，或者直接收取品牌合作邀約。",
+      "用私人訊息傾清楚工作範圍，再將雙方同意嘅條款寫入合約。",
+      "提交完成作品、處理修改要求，並追蹤付款記錄。",
+      "上架閒置器材，俾其他創作者租用，賺取額外收入。"
+    ],
+    "brandsTitle": "品牌同中小企可以做咩",
+    "brandsItems": [
+      "發布 campaign，列明簡介、預算、截止日、要求同交付內容。",
+      "按內容定位發掘 nano 創作者，聯絡前先了解對方嘅檔案。",
+      "按合作性質選擇合適模式，唔使每個合作都硬套用固定帖文收費。",
+      "發出直接邀約、喺同一個對話洽談，再將工作範圍寫入合約。",
+      "審閱作品、提出修改要求，並集中保存付款同完成記錄。",
+      "按拍攝需要租用器材，唔使自己長期持有大量設備。"
+    ],
+    "aiTitle": "AI Hub：由空白頁到可執行計劃",
+    "storyboardTitle": "AI Storyboard",
+    "storyboardItems": [
+      "將 campaign 構思變成逐個場景嘅視覺同製作計劃。",
+      "生成場景圖同 animatic，拍攝前先檢查節奏同效果。",
+      "匯出 PDF 簡報，方便同客戶或製作團隊分享。"
+    ],
+    "captionTitle": "AI Caption",
+    "captionItems": [
+      "圍繞內容目標同重點訊息起草社交媒體文案。",
+      "配合個人語氣，包括自然廣東話，而唔係生硬嘅翻譯腔。",
+      "將生成結果當作可以修改嘅起點，最後判斷仍然由你決定。"
+    ],
+    "advisorTitle": "AI Deal Assistant",
+    "advisorItems": [
+      "按實際交付內容、使用權同工作範圍估算收費。",
+      "準備報價、洽談訊息、合作計劃同容易理解嘅合約草稿。",
+      "有足夠數據時，以 LumiAI 真實完成合作嘅市場基準比較報價。",
+      "將你確認嘅收費保存為公開收費表，方便之後合作使用。"
+    ],
+    "modelsTitle": "四種合作模式，共用同一套工作流程",
+    "models": [
+      {
+        "name": "付費合作",
+        "desc": "雙方就指定交付內容、時間同使用權議定固定報酬。"
+      },
+      {
+        "name": "產品交換",
+        "desc": "創作者獲得產品或服務，同時清楚寫明需要交付嘅內容。"
+      },
+      {
+        "name": "聯盟合作",
+        "desc": "報酬按雙方同意嘅銷售或佣金條件計算，唔只係固定帖文費。"
+      },
+      {
+        "name": "品牌大使",
+        "desc": "以較長期關係涵蓋持續內容創作，同埋同品牌嘅長期合作身份。"
+      }
+    ],
+    "modelsNote": "無論選擇邊種模式，雙方都可以用直接邀約、私人訊息、合約、作品提交同評價，令期望保持一致。",
+    "pricingTitle": "合理定價，由清楚範圍同可見依據開始",
+    "pricingItems": [
+      "平台唔會強行劃一價錢，而係協助雙方按實際工作、使用權同交付內容討論。",
+      "創作者收費表令起步價喺正式洽談前已經清晰可見。",
+      "市場基準來自 LumiAI 已完成合作；可比較數據不足時會如實說明，唔會虛構數字。",
+      "系統會標示明顯偏低嘅邀約，提醒檢視工作範圍；書面範圍亦可以帶入之後洽談。"
+    ],
+    "gearTitle": "器材租借：共享設備，保留記錄",
+    "gearItems": [
+      "創作者可以上架閒置相機、燈光、收音同其他製作器材，列明價錢同詳情。",
+      "租用者選擇日期並提交申請，由物主決定接受或拒絕。",
+      "雙方都可以喺儀表板查看相關租借記錄同目前狀態。",
+      "歸還檢查會記錄器材狀況，同埋任何需要跟進嘅問題。"
+    ],
+    "trustTitle": "將信任放入整個工作流程",
+    "trustContracts": "合約：工作開始前，由雙方簽署已同意嘅條款。",
+    "trustSubmissions": "作品提交：成品、批准同修改要求都連結到對應 campaign。",
+    "trustPayments": "付款：雙方可以喺同一條時間線記錄同確認付款狀態。",
+    "trustReviews": "評價：完成合作後累積記錄，俾未來合作夥伴參考。",
+    "trustNote": "重要說明：付款功能目前只係記錄同追蹤，並非即時網上付款。LumiAI 暫時未持有款項、提供託管，亦未接駁 Stripe 處理信用卡交易。",
+    "ctaTitle": "準備好開始第一次合作？",
+    "ctaSubtitle": "建立創作者或品牌帳戶，再按你嘅工作流程使用合適嘅工具同記錄功能。"
   },
   "auth": {
     "welcomeBack": "歡迎回來",

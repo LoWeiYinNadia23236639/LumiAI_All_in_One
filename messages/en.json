@@ -107,13 +107,13 @@
     }
   },
   "home": {
-    "badge": "The All-in-One Creator OS",
+    "badge": "The Online One-Stop Creator Agency",
     "new": "NEW",
     "headlineCreate": "Create.",
     "headlineConnect": "Connect.",
     "headlineEarn": "Earn.",
-    "subheadline": "AI-powered tools and brand partnerships — all in one energetic platform built for creators who want to level up.",
-    "aiPowered": "AI Powered",
+    "subheadline": "AI content, gear rental, contracts, quotes and brand deals — your one-stop online creator agency.",
+    "aiPowered": "AI Content Tools",
     "brandDeals": "Brand Deals",
     "rentGear": "Rent Gear",
     "tryAiTools": "Try AI Tools",
@@ -158,6 +158,42 @@
     "waitlistSuccess": "You’re on the list! We’ll email you when your invite is ready.",
     "waitlistDuplicate": "This email is already on the waitlist.",
     "waitlistError": "Something went wrong. Please try again.",
+    "fairPricing": "Market-rate Pricing",
+    "imageComing": "Screenshot coming soon",
+    "guideCta": "Read the full Platform Guide",
+    "platform": {
+      "title": "Everything you need to create, collaborate and earn",
+      "subtitle": "One shared workspace for Hong Kong’s nano creators and SMEs — from the first idea to the final delivery.",
+      "explore": "Explore this feature",
+      "aiHubTitle": "Create content with AI",
+      "aiHubDesc": "Turn a rough idea into a practical content plan, with tools designed around how Hong Kong creators actually communicate.",
+      "aiHubBullets": [
+        "Build storyboards with scene images, animatics and PDF briefs",
+        "Write captions that match your voice, including Cantonese",
+        "Use Deal Assistant for rates, quotes, messages, planning and contracts"
+      ],
+      "marketplaceTitle": "Find the right collaboration",
+      "marketplaceDesc": "Creators can discover relevant campaigns, while brands can find nano creators and manage the whole collaboration in one place.",
+      "marketplaceBullets": [
+        "Choose paid, barter, affiliate or ambassador collaborations",
+        "Send direct offers and discuss details through private messages",
+        "Keep contracts, submissions and reviews tied to each campaign"
+      ],
+      "pricingTitle": "Make pricing clear and fair",
+      "pricingDesc": "Replace vague guesses with a visible scope of work and useful market context, so both sides can discuss price with confidence.",
+      "pricingBullets": [
+        "Save a personal rate card on your creator profile",
+        "Compare quotes with benchmarks from real completed deals",
+        "Flag unusually low offers and carry the written scope into negotiations"
+      ],
+      "gearTitle": "Rent gear from the community",
+      "gearDesc": "Make better use of idle equipment and access the tools you need without buying everything upfront.",
+      "gearBullets": [
+        "List your own equipment with pricing and availability",
+        "Request rental dates and let the owner accept or decline",
+        "Track rentals and document equipment condition at return"
+      ]
+    },
     "supercharge": {
       "titleBefore": "Three Ways to",
       "titleHighlight": "Supercharge",
@@ -189,6 +225,7 @@
       "helpCenter": "Help Center",
       "creatorLogin": "Creator Login",
       "brandLogin": "Brand Login",
+      "platformGuide": "Platform Guide",
       "documentation": "Documentation",
       "tutorials": "Tutorials",
       "contactSupport": "Contact Support"
@@ -198,7 +235,125 @@
       "Brand Deals",
       "Gear Rental",
       "Creator First"
-    ]
+    ],
+    "contractsEscrow": "Contracts & Escrow",
+    "ratings": "Creator Ratings",
+    "whoKicker": "WHO IT'S FOR",
+    "whoTitle": "One platform, built for both sides",
+    "whoSubtitle": "For people who make content, and brands who need it — agency-level service, no agency fee.",
+    "forCreatorsTag": "For Nano Creators",
+    "forCreatorsTitle": "Your AI agency team, on demand",
+    "forCreatorsItems": [
+      "AI drafts storyboards & captions in minutes",
+      "Market data backs your rates",
+      "Written contracts, payment released on completion",
+      "Rent gear nearby, shoot for less",
+      "Ratings that build your reputation"
+    ],
+    "forCreatorsCta": "Start as a Creator",
+    "forBrandsTag": "For SMEs & Brands",
+    "forBrandsTitle": "Agency results, without the agency fee",
+    "forBrandsItems": [
+      "Local creators, no agency fees",
+      "Transparent rates, clear budgets",
+      "Written scope & contracts in-platform",
+      "Run the whole campaign in one place"
+    ],
+    "forBrandsCta": "Find Creators",
+    "workflowCaption": "From quote to delivery, every step stays on record."
+  },
+  "guide": {
+    "kicker": "Platform Guide",
+    "title": "One platform for the whole creator workflow",
+    "subtitle": "A practical guide to creating content, finding the right partners, agreeing a fair price and completing the work — all inside LumiAI.",
+    "ctaTools": "Explore AI tools",
+    "ctaSignup": "Create an account",
+    "introTitle": "Built for Hong Kong’s nano creators and SMEs",
+    "introBody": "LumiAI brings four connected workflows into one place. Instead of moving between chat threads, documents and spreadsheets, creators and brands can prepare content, agree the work and keep a shared record of what happens next.",
+    "pillarAI": "AI-assisted content preparation",
+    "pillarMarketplace": "Two-way brand collaborations",
+    "pillarPricing": "Transparent, evidence-based pricing",
+    "pillarGear": "Peer-to-peer equipment rental",
+    "creatorsTitle": "What creators can do",
+    "creatorsItems": [
+      "Turn an idea into a storyboard, production brief and caption that sounds like you.",
+      "Build a public creator profile with your niche, audience, portfolio and personal rate card.",
+      "Apply to relevant campaigns or receive a direct offer from a brand.",
+      "Discuss the scope in private messages and keep the agreed terms in a contract.",
+      "Submit the finished work, respond to revision requests and track payment records.",
+      "Earn from idle equipment by listing it for other creators to rent."
+    ],
+    "brandsTitle": "What brands and SMEs can do",
+    "brandsItems": [
+      "Post a campaign with a clear brief, budget, deadline, requirements and deliverables.",
+      "Discover nano creators by niche and review their profiles before making contact.",
+      "Choose the right commercial model instead of forcing every partnership into a fixed fee.",
+      "Send direct offers, negotiate in one conversation and turn the agreed scope into a contract.",
+      "Review submissions, request revisions and keep payment and completion records together.",
+      "Find equipment for a shoot without maintaining a large inventory."
+    ],
+    "aiTitle": "AI Hub: from blank page to workable plan",
+    "storyboardTitle": "AI Storyboard",
+    "storyboardItems": [
+      "Turn a campaign idea into a scene-by-scene visual and production plan.",
+      "Generate scene images and an animatic to check pacing before filming.",
+      "Export a PDF brief that can be shared with a client or production team."
+    ],
+    "captionTitle": "AI Caption",
+    "captionItems": [
+      "Draft social captions around the goal and message of your content.",
+      "Match your own tone, including natural Cantonese rather than generic translated copy.",
+      "Use the result as an editable starting point, not a replacement for your judgement."
+    ],
+    "advisorTitle": "AI Deal Assistant",
+    "advisorItems": [
+      "Estimate a rate from the actual deliverables, usage and scope of the request.",
+      "Prepare quotes, negotiation messages, collaboration plans and plain-language contracts.",
+      "Compare a quote with market benchmarks drawn from real completed LumiAI deals when enough data exists.",
+      "Save your preferred pricing as a public rate card for future collaborations."
+    ],
+    "modelsTitle": "Four collaboration models, one shared workflow",
+    "models": [
+      {
+        "name": "Paid collaboration",
+        "desc": "A fixed fee is agreed for defined deliverables, timing and usage."
+      },
+      {
+        "name": "Barter / product exchange",
+        "desc": "The creator receives products or services, with the expected content still written down clearly."
+      },
+      {
+        "name": "Affiliate partnership",
+        "desc": "Compensation is linked to agreed sales or commission terms rather than only a fixed posting fee."
+      },
+      {
+        "name": "Brand ambassador",
+        "desc": "A longer-term relationship covers repeated content and an ongoing association with the brand."
+      }
+    ],
+    "modelsNote": "Whichever model you choose, both sides can use direct offers, private messages, contracts, submissions and reviews to keep expectations aligned.",
+    "pricingTitle": "Fair pricing means clear scope and visible evidence",
+    "pricingItems": [
+      "The platform does not impose one universal price. It helps both sides discuss the actual work, usage and deliverables.",
+      "A creator’s rate card makes starting prices visible before a long negotiation begins.",
+      "Market benchmarks use completed deals on LumiAI; when there is not enough comparable data, the interface says so instead of inventing a number.",
+      "Unusually low offers are flagged as a prompt to review the scope, while a written scope can be carried into the negotiation."
+    ],
+    "gearTitle": "Gear rental: share equipment and keep a record",
+    "gearItems": [
+      "Creators can list idle cameras, lighting, audio and other production equipment with pricing and details.",
+      "A renter selects dates and sends a request; the owner decides whether to accept or decline it.",
+      "Each side sees the relevant rental record and current status in the dashboard.",
+      "Return inspections document the equipment’s condition and any issue that needs follow-up."
+    ],
+    "trustTitle": "Trust is built into the workflow",
+    "trustContracts": "Contracts: both parties sign the agreed terms before the work proceeds.",
+    "trustSubmissions": "Submissions: work, approvals and revision requests stay attached to the campaign.",
+    "trustPayments": "Payments: both sides can record and confirm payment status in one shared timeline.",
+    "trustReviews": "Reviews: completed collaborations can build a track record for future partners.",
+    "trustNote": "Important: payments are currently record-based tracking, not live payment processing. LumiAI does not yet hold funds, provide escrow or process cards through Stripe.",
+    "ctaTitle": "Ready to start your first collaboration?",
+    "ctaSubtitle": "Create a creator or brand account, then use the tools and records that fit your workflow."
   },
   "auth": {
     "welcomeBack": "Welcome Back",

@@ -21,7 +21,10 @@ import {
   Handshake,
   CheckCircle,
   MessageSquare,
-  Calendar
+  Calendar,
+  FileCheck,
+  Star,
+  type LucideIcon
 } from "lucide-react";
 
 // Animation variants
@@ -42,15 +45,55 @@ const heroFeatures = [
     icon: Brain, 
     labelKey: "aiPowered", 
   },
-  { 
-    icon: Handshake, 
-    labelKey: "brandDeals", 
+  {
+    icon: TrendingUp,
+    labelKey: "fairPricing",
+  },
+  {
+    icon: FileCheck,
+    labelKey: "contractsEscrow",
   },
   { 
     icon: Camera, 
     labelKey: "rentGear", 
   },
+  {
+    icon: Star,
+    labelKey: "ratings",
+  },
 ];
+
+// 首頁圖片預留位：將圖片放入 public/images/home/（建議 1200×675），然後喺下面填返路徑。
+// 例：creators: "/images/home/for-creators.png"。保持 null 會顯示預留位，加咗圖會自動換上。
+// hero = Hero 大圖；creators / brands = 「邊個適合用」兩張大卡；workflow = 功能區塊下面嘅流程橫圖；
+// 其餘四個 = 平台功能區塊。
+const HOME_IMAGES: Record<string, string | null> = {
+  hero: "/images/home/hero.jpeg",
+  creators: "/images/home/for-creators.jpeg",
+  brands: "/images/home/for-brands.jpeg",
+  workflow: "/images/home/workflow.jpeg",
+  aiHub: "/images/home/ai-hub.jpeg",
+  marketplace: "/images/home/marketplace.jpeg",
+  pricing: "/images/home/pricing.jpeg",
+  gear: "/images/home/gear.jpeg",
+};
+
+function FeatureImage({ src, alt, icon: Icon }: { src: string | null; alt: string; icon: LucideIcon }) {
+  const t = useTranslations("home");
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <div className="aspect-video flex flex-col items-center justify-center gap-3 bg-primary-soft border-b border-dashed border-primary/30">
+        <Icon className="w-10 h-10 text-primary/50" />
+        <span className="text-xs font-medium text-primary/60 uppercase tracking-widest">{t("imageComing")}</span>
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={() => setFailed(true)} className="aspect-video w-full object-cover border-b border-line" />
+  );
+}
 
 function SectionDivider() {
   return (
@@ -80,33 +123,38 @@ export default function HomePage() {
     }
   };
 
-  const mainFeatures = [
+  const pillars = [
     {
+      id: "aiHub",
       icon: Wand2,
-      title: t("aiHubTitle"),
-      subtitle: t("aiHubSubtitle"),
-      desc: t("aiHubDesc"),
+      title: t("platform.aiHubTitle"),
+      desc: t("platform.aiHubDesc"),
+      bullets: t.raw("platform.aiHubBullets") as string[],
       href: "/ai-hub",
-      stats: t("supercharge.aiHubStats"),
-      features: t.raw("supercharge.aiHubFeatures") as string[]
     },
     {
+      id: "marketplace",
       icon: ShoppingBag,
-      title: t("marketplaceTitle"),
-      subtitle: t("marketplaceSubtitle"),
-      desc: t("marketplaceDesc"),
-      href: "/marketplace",
-      stats: t("supercharge.marketplaceStats"),
-      features: t.raw("supercharge.marketplaceFeatures") as string[]
+      title: t("platform.marketplaceTitle"),
+      desc: t("platform.marketplaceDesc"),
+      bullets: t.raw("platform.marketplaceBullets") as string[],
+      href: "/marketplace/campaigns",
     },
     {
+      id: "pricing",
+      icon: Shield,
+      title: t("platform.pricingTitle"),
+      desc: t("platform.pricingDesc"),
+      bullets: t.raw("platform.pricingBullets") as string[],
+      href: "/ai-hub/advisor",
+    },
+    {
+      id: "gear",
       icon: Camera,
-      title: t("rentalTitle"),
-      subtitle: t("rentalSubtitle"),
-      desc: t("rentalDesc"),
+      title: t("platform.gearTitle"),
+      desc: t("platform.gearDesc"),
+      bullets: t.raw("platform.gearBullets") as string[],
       href: "/equipment",
-      stats: t("supercharge.rentalStats"),
-      features: t.raw("supercharge.rentalFeatures") as string[]
     },
   ];
   return (
@@ -143,7 +191,7 @@ export default function HomePage() {
               {t("headlineEarn")}
             </motion.h1>
             
-            <motion.p variants={itemVariants} className="font-quote text-2xl md:text-3xl text-cream/80 mb-8 max-w-3xl mx-auto leading-relaxed">
+            <motion.p variants={itemVariants} className="font-quote text-2xl md:text-3xl text-cream/80 mb-10 max-w-3xl mx-auto leading-relaxed">
               {t("subheadline")}
             </motion.p>
 
@@ -184,6 +232,11 @@ export default function HomePage() {
               </Link>
 
             </motion.div>
+
+            {/* Hero 主視覺預留位 */}
+            <motion.div variants={itemVariants} className="mt-14 max-w-5xl mx-auto rounded-xl overflow-hidden border border-cream/30 shadow-2xl">
+              <FeatureImage src={HOME_IMAGES.hero} alt={t("badge")} icon={Sparkles} />
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -191,69 +244,123 @@ export default function HomePage() {
       {/* Marquee band */}
       <MarqueeBanner items={t.raw("marqueeItems") as string[]} />
 
-      {/* Three Main Features - Editorial Columns */}
-      <section className="relative py-20 px-4 bg-paper overflow-hidden">
-        <span aria-hidden className="bg-outline-word top-[-0.22em]">CREATE</span>
+      {/* Who LumiAI is for — nano creators & SMEs / brands */}
+      <section className="relative py-20 px-4 bg-cream overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-16"
+            className="mb-16 text-center"
           >
-            <p className="uppercase tracking-widest text-xs font-semibold text-accent mb-4">LumiAI</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              {t("supercharge.titleBefore")} <span className="gradient-text">{t("supercharge.titleHighlight")}</span> {t("supercharge.titleAfter")}
-            </h2>
-            <p className="text-xl text-ink-soft max-w-2xl">
-              {t("featuresSubtitle")}
-            </p>
+            <p className="uppercase tracking-widest text-xs font-semibold text-accent mb-4">{t("whoKicker")}</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t("whoTitle")}</h2>
+            <p className="text-xl text-ink-soft max-w-3xl mx-auto">{t("whoSubtitle")}</p>
           </motion.div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {mainFeatures.map((feature, i) => (
+
+          <div className="grid md:grid-cols-2 gap-10">
+            {[
+              {
+                imageKey: "creators",
+                imageIcon: Wand2,
+                tag: t("forCreatorsTag"),
+                title: t("forCreatorsTitle"),
+                items: t.raw("forCreatorsItems") as string[],
+                cta: t("forCreatorsCta"),
+                href: "/signup",
+              },
+              {
+                imageKey: "brands",
+                imageIcon: Handshake,
+                tag: t("forBrandsTag"),
+                title: t("forBrandsTitle"),
+                items: t.raw("forBrandsItems") as string[],
+                cta: t("forBrandsCta"),
+                href: "/marketplace/talent",
+              },
+            ].map((card, i) => (
               <motion.div
-                key={i}
+                key={card.imageKey}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="border-t border-ink pt-6"
+                transition={{ delay: i * 0.1 }}
+                className="rounded-xl border border-line bg-paper overflow-hidden flex flex-col"
               >
-                <p className="oval-number mb-4">{String(i + 1).padStart(2, "0")}</p>
-                <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-cream mb-5">
-                  <feature.icon className="w-6 h-6" />
+                <FeatureImage src={HOME_IMAGES[card.imageKey]} alt={card.tag} icon={card.imageIcon} />
+                <div className="p-6 md:p-8 flex flex-col flex-1">
+                  <p className="uppercase tracking-widest text-xs font-semibold text-accent mb-2">{card.tag}</p>
+                  <h3 className="text-2xl md:text-3xl font-bold text-ink mb-5">{card.title}</h3>
+                  <div className="space-y-3 mb-8">
+                    {card.items.map((item, j) => (
+                      <div key={j} className="flex items-start gap-2 text-ink-soft">
+                        <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-auto">
+                    <Link href={card.href}>
+                      <Button className="bg-primary text-cream hover:bg-primary/90">
+                        {card.cta}
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
-                
-                {/* Label */}
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-soft text-primary text-xs font-bold mb-4">
-                  <Zap className="w-3 h-3" />
-                  {feature.subtitle}
-                </div>
-                
-                <h3 className="text-2xl font-bold mb-3 text-ink">{feature.title}</h3>
-                <p className="text-ink-soft mb-6 leading-relaxed">{feature.desc}</p>
-                
-                {/* Features List */}
-                <div className="space-y-2 mb-6">
-                  {feature.features.map((f, j) => (
-                    <div key={j} className="flex items-center gap-2 text-sm text-ink-soft">
-                      <CheckCircle className="w-4 h-4 text-primary" />
-                      {f}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What is LumiAI — four pillars with screenshot slots */}
+      <section className="relative py-20 px-4 bg-paper overflow-hidden">
+        <span aria-hidden className="bg-outline-word top-[-0.22em]">CREATE</span>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16 text-center"
+          >
+            <p className="uppercase tracking-widest text-xs font-semibold text-accent mb-4">LumiAI</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">{t("platform.title")}</h2>
+            <p className="text-xl text-ink-soft max-w-3xl mx-auto">{t("platform.subtitle")}</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-10">
+            {pillars.map((pillar, i) => (
+              <motion.div
+                key={pillar.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="rounded-xl border border-line bg-cream overflow-hidden"
+              >
+                <FeatureImage src={HOME_IMAGES[pillar.id]} alt={pillar.title} icon={pillar.icon} />
+                <div className="p-6 md:p-8">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-cream shrink-0">
+                      <pillar.icon className="w-5 h-5" />
                     </div>
-                  ))}
+                    <h3 className="text-2xl font-bold text-ink">{pillar.title}</h3>
+                  </div>
+                  <p className="text-ink-soft mb-4 leading-relaxed">{pillar.desc}</p>
+                  <div className="space-y-2 mb-5">
+                    {pillar.bullets.map((b, j) => (
+                      <div key={j} className="flex items-start gap-2 text-sm text-ink-soft">
+                        <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        {b}
+                      </div>
+                    ))}
+                  </div>
+                  <Link href={pillar.href} className="group inline-flex items-center font-bold text-primary">
+                    {t("platform.explore")}
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-                
-                {/* Stats */}
-                <div className="p-3 rounded-lg bg-primary-soft mb-6">
-                  <p className="text-sm font-semibold text-primary">{feature.stats}</p>
-                </div>
-                
-                {/* Link */}
-                <Link href={feature.href} className="group inline-flex items-center font-bold text-primary">
-                  {t("supercharge.explore", { title: feature.title })}
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
               </motion.div>
             ))}
           </div>
@@ -261,6 +368,28 @@ export default function HomePage() {
       </section>
 
       <SectionDivider />
+
+      {/* 成個 campaign 流程截圖預留位 */}
+      <section className="py-16 px-4 bg-cream">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="rounded-xl overflow-hidden border border-line shadow-lg"
+          >
+            <FeatureImage src={HOME_IMAGES.workflow} alt={t("workflowCaption")} icon={TrendingUp} />
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center text-ink-soft mt-5"
+          >
+            {t("workflowCaption")}
+          </motion.p>
+        </div>
+      </section>
 
       {/* How It Works */}
       <section className="relative py-20 px-4 bg-primary overflow-hidden">
@@ -299,6 +428,12 @@ export default function HomePage() {
                 <p className="text-cream/70">{item.desc}</p>
               </motion.div>
             ))}
+          </div>
+          <div className="text-center mt-12">
+            <Link href="/guide" className="group inline-flex items-center font-bold text-cream border-b border-cream/40 pb-1 hover:border-cream transition-colors">
+              {t("guideCta")}
+              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -421,6 +556,7 @@ export default function HomePage() {
             <div>
               <h4 className="font-bold mb-4 text-ink">{t("footerResources")}</h4>
               <ul className="space-y-2 text-sm text-ink-soft">
+                <li><Link href="/guide" className="hover:text-primary transition-colors">{t("footer.platformGuide")}</Link></li>
                 <li><Link href="/help" className="hover:text-primary transition-colors">{t("footer.documentation")}</Link></li>
                 <li><Link href="/help" className="hover:text-primary transition-colors">{t("footer.tutorials")}</Link></li>
                 <li><Link href="/help" className="hover:text-primary transition-colors">{t("footer.contactSupport")}</Link></li>
